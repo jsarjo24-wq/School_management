@@ -1,0 +1,7 @@
+body{
+  margin: 0;
+  background-color:  #f4f6f9;
+}
+.sidebar{
+  min-height: calc(100vh-56px);
+}
