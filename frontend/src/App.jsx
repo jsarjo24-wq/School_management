@@ -1,3 +1,5 @@
+import Login from './pages/Login'
+import Register from './pages/Register'
 import {useState} from 'react';
 import {Routes, Route, Navigate} from 'react-router-dom'
 import Layout from './components/Layout'
@@ -5,6 +7,7 @@ import Spinner from './components/Spinner'
 import AlertMessage from './components/AlertMessage'
 import SearchBar from './components/SearchBar'
 import Pagination from './components/Pagination'
+
 
 function Demo(){
     const [search, setSearch]=useState('')
@@ -36,6 +39,8 @@ function Demo(){
 function App(){
           return(
             <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
                 <Route element={
                     <Layout userName='Demo User' role='admin' onLogout={()=>alert('Logout clicked')}/>
                 }
@@ -47,6 +52,8 @@ function App(){
 
                 </Route>
                 <Route path="*" element={<Navigate to="/dashboard"/>}/>
+
+                
             </Routes>
 
           )}
