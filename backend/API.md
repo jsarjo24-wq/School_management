@@ -56,14 +56,17 @@ The API accepts browser requests from `http://localhost:5173`. To change that, s
 
 ## Login response
 
-Login and register return the same flat object:
+Login and register return the same thing:
 
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIs...",
-  "name": "School Admin",
-  "email": "admin@example.com",
-  "role": "admin"
+  "user": {
+    "_id": "6b2ba46d926bd82d8efda37f",
+    "name": "School Admin",
+    "email": "admin@example.com",
+    "role": "admin"
+  }
 }
 ```
 

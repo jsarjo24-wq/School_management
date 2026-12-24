@@ -71,13 +71,17 @@ after(async () => {
   await mongo?.stop();
 });
 
-test("login returns exactly token, name, email and role", async () => {
+test("login returns a token and the user", async () => {
   const res = await login("admin@school.test", "admin-pass");
   assert.equal(res.status, 200);
-  assert.deepEqual(Object.keys(res.body), ["token", "name", "email", "role"]);
-  assert.equal(res.body.name, "Test Admin");
-  assert.equal(res.body.email, "admin@school.test");
-  assert.equal(res.body.role, "admin");
+  assert.deepEqual(Object.keys(res.body), ["token", "user"]);
+  const { _id } = await User.findOne({ email: "admin@school.test" });
+  assert.deepEqual(res.body.user, {
+    _id: String(_id),
+    name: "Test Admin",
+    email: "admin@school.test",
+    role: "admin",
+  });
   assert.equal((await login(" ADMIN@school.test ", "admin-pass")).status, 200);
 });
 
@@ -100,8 +104,9 @@ test("register creates teachers only", async () => {
 
   const res = await call("POST", "/auth/register", { body });
   assert.equal(res.status, 201);
-  assert.deepEqual(Object.keys(res.body), ["token", "name", "email", "role"]);
-  assert.equal(res.body.role, "teacher");
+  assert.deepEqual(Object.keys(res.body), ["token", "user"]);
+  assert.deepEqual(Object.keys(res.body.user), ["_id", "name", "email", "role"]);
+  assert.equal(res.body.user.role, "teacher");
 
   const duplicate = await call("POST", "/auth/register", { body: { ...body, email: "NEW@school.test" } });
   assert.equal(duplicate.status, 409);

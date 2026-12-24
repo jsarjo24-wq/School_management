@@ -5,9 +5,12 @@ import { HttpError } from "../utils/httpError.js";
 import { pick } from "../utils/request.js";
 import { normalizeEmail, publicUser, saveUser } from "../utils/users.js";
 
-// The frontend depends on exactly these four fields.
+// The frontend's AuthContext reads `token` and `user` from this.
 function loginResponse(user) {
-  return { token: createToken(user), name: user.name, email: user.email, role: user.role };
+  return {
+    token: createToken(user),
+    user: { _id: user._id, name: user.name, email: user.email, role: user.role },
+  };
 }
 
 // Public, so it only ever creates teachers.
