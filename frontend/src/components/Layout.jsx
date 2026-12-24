@@ -1,15 +1,24 @@
-import { Outlet } from 'react-router-dom'
-import Navbar from './Navbar'
-import Sidebar from './Sidebar'
+import { Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import Navbar from '../components/Navbar'
+import Sidebar from '../components/Sidebar'
 
-function Layout({ userName, role, onLogout }) {
+function MainLayout() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <>
-      <Navbar userName={userName} role={role} onLogout={onLogout} />
+      <Navbar userName={user?.name} role={user?.role} onLogout={handleLogout} />
       <div className="container-fluid">
         <div className="row">
           <div className="col-12 col-md-3 col-lg-2 p-0">
-            <Sidebar role={role} />
+            <Sidebar role={user?.role} />
           </div>
           <main className="col-12 col-md-9 col-lg-10 p-4">
             <Outlet />
@@ -20,4 +29,4 @@ function Layout({ userName, role, onLogout }) {
   )
 }
 
-export default Layout
+export default MainLayout

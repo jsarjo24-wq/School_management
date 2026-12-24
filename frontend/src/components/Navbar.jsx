@@ -8,7 +8,7 @@ function Navbar({userName, role, onLogout}){
                 {userName}{' '}
             <span className="badge bg-light text-primary text-capitalize">{role}</span>
             </span>
-            <button className="btn btn-outline-light btn-sm" onclick={onLogout}>
+            <button className="btn btn-outline-light btn-sm" onClick={onLogout}>
                 Logout
             </button>
 

@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from 'react'
-import { loginUser, registerUser } from '../services/authService'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { getMe, loginUser, registerUser } from '../services/authService'
 
 const AuthContext = createContext(null)
 
@@ -13,6 +13,20 @@ export function AuthProvider({ children }) {
     }
   })
   const [token, setToken] = useState(() => localStorage.getItem('token'))
+
+  useEffect(() => {
+    if (!token) return
+    const refreshUser = async () => {
+      try {
+        const freshUser = await getMe()
+        localStorage.setItem('user', JSON.stringify(freshUser))
+        setUser(freshUser)
+      } catch {
+        // an expired token is handled by the interceptor in api.js
+      }
+    }
+    refreshUser()
+  }, [token])
 
   const login = async (credentials) => {
     const data = await loginUser(credentials)

@@ -4,6 +4,7 @@ const links = [
   { to: '/dashboard', label: 'Dashboard', roles: ['admin', 'teacher'] },
   { to: '/students', label: 'Students', roles: ['admin', 'teacher'] },
   { to: '/classes', label: 'Classes', roles: ['admin', 'teacher'] },
+  { to: '/users', label: 'Users', roles: ['admin'] },
 ]
 
 function Sidebar({ role }) {
