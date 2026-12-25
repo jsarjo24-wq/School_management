@@ -12,7 +12,7 @@ function Register() {
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'teacher',
+  
   })
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
@@ -68,7 +68,7 @@ function Register() {
         name: formData.name.trim(),
         email: formData.email.trim(),
         password: formData.password,
-        role: formData.role,
+      
       })
       setSuccess('Account created successfully! Redirecting to login...')
       setTimeout(() => navigate('/login'), 1500)
@@ -122,20 +122,6 @@ function Register() {
               onChange={handleChange}
             />
             <div className="invalid-feedback">{errors.email}</div>
-          </div>
-
-          <div className="mb-3">
-            <label htmlFor="role" className="form-label">Role</label>
-            <select
-              id="role"
-              name="role"
-              className="form-select"
-              value={formData.role}
-              onChange={handleChange}
-            >
-              <option value="teacher">Teacher</option>
-              <option value="admin">Admin</option>
-            </select>
           </div>
 
           <div className="mb-3">
