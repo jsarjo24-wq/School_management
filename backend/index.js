@@ -6,10 +6,9 @@ import { createApp } from "./src/app.js";
 import { connectDB } from "./src/config/db.js";
 import { requireEnv } from "./src/config/env.js";
 
-requireEnv("MONGO_URI", "JWT_SECRET");
-
 let connection;
-function connectOnce() {
+async function connectOnce() {
+  requireEnv("MONGO_URI", "JWT_SECRET");
   connection ??= connectDB(process.env.MONGO_URI).catch((error) => {
     connection = undefined; // let the next request try again
     throw error;
