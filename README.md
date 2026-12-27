@@ -2,8 +2,8 @@
 
 A full-stack MERN web application for managing students, classes and staff accounts in a school.
 
-**Live app:** (add the Netlify URL)
-**Live API:** (add the Render URL)/api
+**Live app:** https://school-management-web-eight.vercel.app
+**Live API:** https://school-management-api-lac-iota.vercel.app/api
 
 ## Features
 - Register and login with JWT, passwords hashed with bcrypt
@@ -16,7 +16,7 @@ A full-stack MERN web application for managing students, classes and staff accou
 
 ## Tech stack
 React (Vite), React Router, Axios, Bootstrap — Node.js, Express, Mongoose — MongoDB Atlas.
-Frontend hosted on Netlify, backend on Render.
+Frontend and backend are both hosted on Vercel, as two separate projects.
 
 ## Run locally
 ```bash
