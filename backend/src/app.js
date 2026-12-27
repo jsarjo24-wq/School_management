@@ -6,7 +6,8 @@ import classRoutes from "./routes/classRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 
-export function createApp() {
+// beforeRequest runs ahead of every request; index.js uses it to connect to MongoDB.
+export function createApp({ beforeRequest } = {}) {
   const app = express();
   const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
     .split(",")
@@ -14,6 +15,12 @@ export function createApp() {
 
   app.use(cors({ origin: allowedOrigins }));
   app.use(express.json());
+  if (beforeRequest) {
+    app.use(async (req, res, next) => {
+      await beforeRequest();
+      next();
+    });
+  }
 
   app.get("/api/health", (req, res) => res.json({ status: "ok" }));
   app.use("/api/auth", authRoutes);
